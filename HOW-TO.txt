@@ -261,7 +261,9 @@ install.
   .pages.yml ............ defines what the editor shows. Add a field here
                           AND handle it in js/main.js to make something
                           new editable.
-  assets/brand/ ......... logo, seal, favicon, Pirata One font + licence
+  assets/brand/ ......... logo, seal, favicon, share image, Pirata One
+                          font + licence. Currently logo v1.1
+                          ("Swept Turn", Blade-Hook arrows, 1 Dec 2026).
   assets/img/work/ ...... project photos
   assets/img/hero/ ...... slideshow images
   assets/video/ ......... small video files
@@ -271,6 +273,12 @@ install.
   .nojekyll ............. tells GitHub Pages to serve files as they are
 
 Important rules
+  - Updating the logo: copy the designer package's Bone versions over
+    assets/brand/logo-full.svg and assets/brand/seal.svg (plus
+    favicon.png and og-image.jpg if supplied), then bump the ?v= on
+    their links in index.html so browsers load the new files. The
+    master files live in the company's brand package
+    (01_Full_Logo, 02_Compact_Seal, 04_Brand_Guide).
   - Brand: the logo is always the supplied SVG, never retyped in the
     font (never write "NAOPAKI" in Pirata One). Pirata One is for
     project titles, section titles and accents. Colours: only Black
@@ -332,6 +340,9 @@ I want to see the intro again
 8. CHANGE LOG (newest first). Add a line for every change.
 -------------------------------------------------------------------------
 
+2026-12-01  Logo updated to v1.1 (new Blade-Hook rotation arrows; N and
+            wordmark unchanged): full logo, seal (top bar + intro),
+            favicon and share image.
 2026-11-25  Slogan moved closer to the logo; space above and below it
             editable in Pages CMS (Homepage -> Small texts).
 2026-11-25  Slogan made smaller (size 55) and its size editable in
