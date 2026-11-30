@@ -21,7 +21,7 @@ The content is loaded from `content/*.json`, which browsers block when `index.ht
 
 ## Where it lives
 - **Repository:** https://github.com/naopakirecords/naopakiwebsite (company account, branch `main`)
-- **Live site:** https://naopakirecords.github.io/naopakiwebsite/
+- **Live site:** https://naopakirecords.com (custom domain from Porkbun; the old github.io address redirects here)
 - Hosted free on GitHub Pages: **Settings → Pages → Deploy from a branch → `main` / `(root)` → Save**. The repo must stay **public** for free Pages.
 
 ## Editing content (no code): Pages CMS

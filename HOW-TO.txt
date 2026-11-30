@@ -13,7 +13,9 @@ The CHANGE LOG at the bottom lists what changed and when.
 1. THE BASICS
 -------------------------------------------------------------------------
 
-Live website ....... https://naopakirecords.github.io/naopakiwebsite/
+Live website ....... https://naopakirecords.com
+                     (old address naopakirecords.github.io/naopakiwebsite
+                     redirects here automatically)
 Code + content ..... https://github.com/naopakirecords/naopakiwebsite  (branch: main)
 Editor (no code) ... https://app.pagescms.org
 Owner account ...... GitHub "naopakirecords" (the company account)
@@ -295,11 +297,27 @@ Important rules
     main / (root). The repo must stay PUBLIC for free GitHub Pages.
 
 Web address
-  - Now: https://naopakirecords.github.io/naopakiwebsite/
-  - Renaming the repo to "naopakirecords.github.io" would shorten it to
-    https://naopakirecords.github.io
-  - A clean address like naopaki.com needs a bought domain (~EUR 10-15
-    a year); it can be connected in Settings -> Pages -> Custom domain.
+  - https://naopakirecords.com (www.naopakirecords.com also works).
+  - Domain bought at Porkbun (porkbun.com), account "naopakirecords"
+    (company). Auto-renew is ON; paid until 2027-11-30, then renews yearly.
+    Keep a valid payment card on the Porkbun account: if the domain
+    lapses the site goes offline and getting it back is expensive.
+  - DNS records at Porkbun (DNS button next to the domain):
+      A     naopakirecords.com  185.199.108.153
+      A     naopakirecords.com  185.199.109.153
+      A     naopakirecords.com  185.199.110.153
+      A     naopakirecords.com  185.199.111.153
+      CNAME www                 naopakirecords.github.io
+      TXT   _github-pages-challenge-naopakirecords
+                                (GitHub's ownership check: keep it)
+      MX/TXT fwd1/fwd2.porkbun.com + spf (Porkbun email forwarding)
+    Don't add a "*" wildcard record (security risk on GitHub Pages).
+  - GitHub side: the domain is verified on the naopakirecords account
+    (Settings -> Pages -> Verified domains) and set in the repo under
+    Settings -> Pages -> Custom domain, with "Enforce HTTPS" on.
+    The file CNAME in the repo holds the domain: don't delete it.
+  - Email: Porkbun can forward e.g. hello@naopakirecords.com to the
+    company Gmail for free (Porkbun -> domain -> Email forwarding).
 
 
 -------------------------------------------------------------------------
@@ -340,6 +358,10 @@ I want to see the intro again
 8. CHANGE LOG (newest first). Add a line for every change.
 -------------------------------------------------------------------------
 
+2026-12-01  Site moved to its own domain: https://naopakirecords.com
+            (Porkbun). DNS pointed to GitHub Pages, domain verified on
+            GitHub, HTTPS certificate issued by GitHub. Share preview
+            tags now use the full domain.
 2026-12-01  Logo updated to v1.1 (new Blade-Hook rotation arrows; N and
             wordmark unchanged): full logo, seal (top bar + intro),
             favicon and share image.
