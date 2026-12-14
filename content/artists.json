@@ -2,15 +2,15 @@
   {
     "name": "Valentino",
     "status": "roster",
-    "line": "Hip-Hop, Pop, Trap, and R&B / Sofia",
+    "line": "Hip-Hop, Pop, Trap, and R&B | Sofia",
     "bio": "Valentino Babat is an independent Bulgarian recording artist who blends Hip-Hop, Pop, Trap, and R&B across both English and Bulgarian releases to craft a distinctive, genre-fluid sound. Driven by artistic experimentation and notable local collaborations, he represents a new wave of ambitious artistry designed to connect with listeners beyond borders.",
     "portrait": "/assets/img/artists/dsc08815-2.jpg",
     "latest_video": "https://youtu.be/blWQ8IohQMg?si=rWEkeRC_CIsr7FUr",
     "photos": [
       "/assets/img/artists/dsc08795.jpg",
-      "/assets/img/artists/dsc08784.jpg",
       "/assets/img/artists/dsc08781.jpg",
-      "/assets/img/artists/dsc08821.jpg"
+      "/assets/img/artists/whatsapp-image-2026-12-14-at-15-30-37.jpeg",
+      "/assets/img/artists/whatsapp-image-2026-12-14-at-15-29-13.jpeg"
     ],
     "colours": "natural",
     "links": [
@@ -33,7 +33,15 @@
   {
     "name": "BRIA",
     "status": "roster",
-    "latest_video": "https://youtu.be/vhoseRbJ3go?si=BcAuRxosvzFIxDlZ",
+    "line": "Hyperpop and R&B | Sofia",
+    "bio": "Bria is an emerging recording artist blending futuristic Hyperpop textures, catchy Pop hooks, and melodic R&B into a distinctive, boundary-pushing sound. Driven by creative freedom and emotional songwriting, she balances digital-age aesthetics with vulnerability and confidence to carve out an original space in alternative pop.",
+    "latest_video": "https://www.youtube.com/watch?v=vhoseRbJ3go",
+    "photos": [
+      "/assets/img/artists/whatsapp-image-2026-12-14-at-15-32-02.jpeg",
+      "/assets/img/artists/whatsapp-image-2026-12-14-at-15-31-23.jpeg",
+      "/assets/img/artists/whatsapp-image-2026-12-14-at-15-31-08.jpeg"
+    ],
+    "colours": "natural",
     "links": [
       {
         "platform": "youtube",
