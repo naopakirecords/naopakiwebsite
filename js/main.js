@@ -22,6 +22,7 @@
   const [rawProjects, site, lookFile] = await Promise.all([
     getJSON("content/projects.json"), getJSON("content/site.json"), getJSON("content/look.json")
   ]);
+  const rawArtists = await getJSON("content/artists.json");
 
   /* ---------- look & effects (content/look.json, "Look & effects" in Pages CMS) ---------- */
   const look = Object.assign({
@@ -47,7 +48,7 @@
     let seen = false;
     try { seen = localStorage.getItem("naopaki-intro") === "seen"; } catch (e) { /* storage blocked */ }
     const show = look.intro === "every-visit" || (look.intro === "first-visit" && !seen);
-    if (!show || reduceMotion || location.hash.startsWith("#work/")) return;
+    if (!show || reduceMotion || /^#(work\/|artists|store)/.test(location.hash)) return;
     try { localStorage.setItem("naopaki-intro", "seen"); } catch (e) { /* ignore */ }
     el.hidden = false;
     setTimeout(() => el.classList.add("is-out"), 1700);
@@ -407,6 +408,125 @@
   }
   window.addEventListener("hashchange", route);
   route();
+
+  /* ---------- artists: #artists (list) and #artists/<name> (portfolio) ---------- */
+  (function artistsSection() {
+    const cfg = (site && site.artists_page) || {};
+    const page = $("#artists-page"), link = $("#nav-artists");
+    if (cfg.show_in_menu === false) { link.remove(); return; }
+    if (cfg.menu_name && String(cfg.menu_name).trim()) link.textContent = String(cfg.menu_name).trim();
+    const pageTitle = (cfg.title && String(cfg.title).trim()) || "Artists";
+    $("#artists-title").textContent = pageTitle;
+    if (cfg.intro) $("#artists-intro").textContent = String(cfg.intro).trim();
+
+    const STATUS = { roster: "Roster", "in-progress": "In progress", "worked-with": "Worked with" };
+    const PLATFORMS = { instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube", spotify: "Spotify",
+      "apple-music": "Apple Music", soundcloud: "SoundCloud", x: "X", facebook: "Facebook", website: "Website", other: "Link" };
+    const used = {};
+    const artists = (Array.isArray(rawArtists) ? rawArtists : []).filter(a => a && a.name && a.hidden !== true).map(a => {
+      let slug = slugify(a.name);
+      if (used[slug]) slug += "-" + (++used[slug]); else used[slug] = 1;
+      const tone = TONES[["natural", "bw", "crushed"].includes(a.colours) ? a.colours : "natural"];
+      const photos = (Array.isArray(a.photos) ? a.photos : []).map(path).filter(Boolean);
+      return {
+        slug, name: String(a.name), status: STATUS[a.status] ? a.status : "", line: a.line || "", bio: a.bio || "",
+        portrait: path(a.portrait) || photos[0] || "", photos, tone,
+        video: parseVideoLink(a.latest_video) || (a.video_file ? { type: "video", src: path(a.video_file) } : null),
+        links: (Array.isArray(a.links) ? a.links : []).filter(l => l && l.url && String(l.url).trim())
+          .map(l => ({ name: (l.label && String(l.label).trim()) || PLATFORMS[l.platform] || "Link", url: String(l.url).trim(), handle: l.handle || "" }))
+      };
+    });
+
+    /* list page */
+    $("#artists-count").textContent = "[" + pad(artists.length) + "]";
+    const grid = $("#artists-grid");
+    grid.innerHTML = artists.length ? artists.map((a, i) => `
+      <li class="artists__card" data-status="${esc(a.status)}" style="--tone:${a.tone}">
+        <a href="#artists/${a.slug}">
+          <div class="artists__photo">${a.portrait ? `<img src="${esc(a.portrait)}" alt="" loading="lazy">` : ""}</div>
+          <div class="artists__info">
+            <span class="artists__num">${pad(i + 1)}</span>
+            <span class="artists__status">${esc(STATUS[a.status] || "")}</span>
+            <span class="artists__name">${esc(a.name)}</span>
+          </div>
+        </a>
+      </li>`).join("") : `<li class="artists__empty mono">Coming soon.</li>`;
+    const statuses = Object.keys(STATUS).filter(s => artists.some(a => a.status === s));
+    if (statuses.length > 1) {
+      const f = $("#artists-filters");
+      f.innerHTML = `<button type="button" data-astatus="" class="is-on">All</button>` +
+        statuses.map(s => `<button type="button" data-astatus="${s}">${STATUS[s]}</button>`).join("");
+      $$("button", f).forEach(b => b.addEventListener("click", () => {
+        $$("button", f).forEach(x => x.classList.toggle("is-on", x === b));
+        $$(".artists__card", grid).forEach(li => li.classList.toggle("is-hidden", !!b.dataset.astatus && li.dataset.status !== b.dataset.astatus));
+      }));
+    }
+
+    /* portfolio page */
+    const viewEl = $("#artist-view"), indexEl = $("#artists-index"), scrollEl = $("#artists-scroll");
+    let shown = "";
+    function videoHTML(v) {
+      if (!v) return "";
+      if (v.type === "youtube") return `<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0&modestbranding=1&color=white" title="Latest video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+      if (v.type === "vimeo") return `<div class="embed"><iframe src="https://player.vimeo.com/video/${v.id}?color=EEEDE7&title=0&byline=0&portrait=0&dnt=1" title="Latest video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+      return `<div class="embed"><video src="${esc(v.src)}" controls playsinline preload="metadata"></video></div>`;
+    }
+    function showArtist(i) {
+      const a = artists[i];
+      shown = a.slug;
+      document.title = a.name.toUpperCase() + " | NAOPAKI";
+      $("#artist-index").textContent = pad(i + 1) + " / " + pad(artists.length);
+      $("#artist-name").textContent = a.name;
+      $("#artist-meta").innerHTML = [STATUS[a.status], a.line].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("");
+      $("#artist-bio").textContent = a.bio;
+      $("#artist-video").innerHTML = videoHTML(a.video);
+      $("#artist-video-block").hidden = !a.video;
+      const ph = $("#artist-photos");
+      ph.style.setProperty("--tone", a.tone);
+      ph.innerHTML = a.photos.map(src => `<figure><img src="${esc(src)}" alt="${esc(a.name)}" loading="lazy"></figure>`).join("");
+      $("#artist-photos-block").hidden = !a.photos.length;
+      ph.classList.toggle("is-one", a.photos.length === 1);
+      $("#artist-links").innerHTML = a.links.map(l =>
+        `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)} <span>${esc(l.handle) || "&nearr;"}</span></a></li>`).join("");
+      $("#artist-links-block").hidden = !a.links.length;
+      const prev = artists[(i - 1 + artists.length) % artists.length], next = artists[(i + 1) % artists.length];
+      $("#artist-prev").href = "#artists/" + prev.slug;
+      $("#artist-next").href = "#artists/" + next.slug;
+      $(".artist__nav").hidden = artists.length < 2;
+      indexEl.hidden = true; viewEl.hidden = false;
+      scrollEl.scrollTop = 0;
+    }
+    function showIndex(fromArtist) {
+      $("#artist-video").innerHTML = "";          // stops a playing video
+      shown = "";
+      viewEl.hidden = true; indexEl.hidden = false;
+      document.title = pageTitle + " | NAOPAKI";
+      if (!fromArtist) scrollEl.scrollTop = 0;
+    }
+    function artistsRoute() {
+      const h = location.hash;
+      const m = h.match(/^#artists\/(.+)$/);
+      const on = h === "#artists" || !!m;
+      const wasArtist = !!shown;
+      page.hidden = !on;
+      link.classList.toggle("is-active", on);
+      document.body.classList.toggle("is-locked", on || !view.hidden);
+      if (!on) {
+        if (wasArtist) $("#artist-video").innerHTML = "";
+        shown = "";
+        if (!/^#(work\/|store)/.test(h)) document.title = "NAOPAKI — Visual Works";
+        return;
+      }
+      const i = m ? artists.findIndex(a => a.slug === decodeURIComponent(m[1])) : -1;
+      if (i > -1) showArtist(i); else showIndex(wasArtist);
+    }
+    window.addEventListener("hashchange", artistsRoute);
+    artistsRoute();
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape" || page.hidden || !view.hidden) return;
+      location.hash = shown ? "artists" : "top";
+    });
+  })();
 
   const goto = i => { location.hash = "work/" + projects[(i + projects.length) % projects.length].slug; };
   $("[data-close]", view).addEventListener("click", () => {

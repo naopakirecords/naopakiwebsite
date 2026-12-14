@@ -23,6 +23,12 @@ media:
     output: /assets/img/hero
     rename: safe
     extensions: [jpg, jpeg, png, webp]
+  - name: artists
+    label: Artist photos
+    input: assets/img/artists
+    output: /assets/img/artists
+    rename: safe
+    extensions: [jpg, jpeg, png, webp]
   - name: videos
     label: Video files (small clips only)
     input: assets/video
@@ -100,6 +106,102 @@ content:
             description: Prefer YouTube/Vimeo for anything longer than a short clip.
             options:
               media: videos
+
+  - name: artists
+    label: Artists
+    type: file
+    path: content/artists.json
+    format: json
+    list: true
+    fields:
+      - name: name
+        label: Artist name
+        type: string
+        required: true
+        description: Also makes the page address, e.g. naopakirecords.com/#artists/artist-name (changing the name changes the address).
+      - name: status
+        label: Status
+        type: select
+        description: Shown on the card; the Artists page gets filter buttons when there's more than one status.
+        options:
+          values:
+            - { name: roster, label: Roster }
+            - { name: in-progress, label: In progress }
+            - { name: worked-with, label: Worked with }
+      - name: line
+        label: One short line (genre, city...)
+        type: string
+      - name: bio
+        label: Short bio (optional)
+        type: text
+      - name: portrait
+        label: Card photo (shown on the Artists page)
+        type: image
+        description: Portrait (tall) photos work best. If empty, the first photo below is used.
+        options:
+          media: artists
+      - name: latest_video
+        label: Latest video - YouTube / Vimeo link
+        type: string
+        description: Paste the full link. Leave empty to use a small video file instead, or to hide the video.
+      - name: video_file
+        label: OR small video file (mp4, short clips only)
+        type: file
+        options:
+          media: videos
+      - name: photos
+        label: Photos (a few)
+        type: image
+        description: Shown as a grid of equal tiles (cropped to portrait 4:5), in this order; drag to reorder.
+        options:
+          media: artists
+          multiple:
+            max: 12
+      - name: colours
+        label: Photo colours
+        type: select
+        description: Applies to the card photo and the photos on the artist's page. Empty = original colours.
+        options:
+          values:
+            - { name: natural, label: Original colours }
+            - { name: bw, label: Black & white }
+            - { name: crushed, label: Crushed black & white }
+      - name: links
+        label: Social & streaming links
+        type: object
+        description: Each one becomes a row on the artist's page, in this order.
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{platform} {handle}"
+        fields:
+          - name: platform
+            label: Platform
+            type: select
+            options:
+              values:
+                - { name: instagram, label: Instagram }
+                - { name: tiktok, label: TikTok }
+                - { name: youtube, label: YouTube }
+                - { name: spotify, label: Spotify }
+                - { name: apple-music, label: Apple Music }
+                - { name: soundcloud, label: SoundCloud }
+                - { name: x, label: X }
+                - { name: facebook, label: Facebook }
+                - { name: website, label: Website }
+                - { name: other, label: Other }
+          - name: url
+            label: Full link
+            type: string
+          - name: handle
+            label: Handle shown next to it (optional)
+            type: string
+          - name: label
+            label: Custom name (only for "Other")
+            type: string
+      - name: hidden
+        label: Hide this artist from the site
+        type: boolean
 
   - name: site
     label: Homepage, About & Contact
@@ -250,6 +352,23 @@ content:
             fields:
               - { name: handle, label: Handle, type: string }
               - { name: link, label: Link (leave empty to hide), type: string }
+      - name: artists_page
+        label: Artists page
+        description: "The artists themselves are edited under Artists (left menu). Address: naopakirecords.com/#artists"
+        type: object
+        fields:
+          - name: show_in_menu
+            label: Show "Artists" in the top menu
+            type: boolean
+          - name: menu_name
+            label: Menu name
+            type: string
+          - name: title
+            label: Page title
+            type: string
+          - name: intro
+            label: Short line under the title (optional)
+            type: text
       - name: store
         label: Store page
         description: "Opens when Store is clicked in the top menu. For now it only shows a label. The address is .../#store"

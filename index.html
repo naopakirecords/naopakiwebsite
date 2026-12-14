@@ -15,7 +15,7 @@
   <link rel="canonical" href="https://naopakirecords.com/">
   <link rel="icon" type="image/png" href="assets/brand/favicon.png?v=1.1">
   <link rel="preload" href="assets/brand/PirataOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -30,12 +30,53 @@
     <span class="bar__mid mono" id="txt-bar">VISUAL WORKS / EST. 2026</span>
     <nav class="bar__nav mono" aria-label="Main">
       <a href="#work">Work</a>
+      <a href="#artists" id="nav-artists">Artists</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
       <a href="#store" id="nav-store">Store</a>
       <button class="bar__sound" id="sound-toggle" type="button" aria-pressed="false" hidden>Sound <span>[Off]</span></button>
     </nav>
   </header>
+
+  <!-- Artists: list page (#artists) and one portfolio page per artist (#artists/<name>).
+       Content comes from content/artists.json (Pages CMS -> Artists). -->
+  <section class="artists" id="artists-page" hidden aria-label="Artists">
+    <div class="artists__scroll" id="artists-scroll">
+      <div class="artists__index" id="artists-index">
+        <header class="artists__head">
+          <h2 class="sec-head__title artists__title"><span class="sec-head__word" id="artists-title">Artists</span> <sup class="mono" id="artists-count"></sup></h2>
+          <p class="artists__intro mono" id="artists-intro"></p>
+          <div class="artists__filters mono" id="artists-filters"></div>
+        </header>
+        <ul class="artists__grid" id="artists-grid"></ul>
+      </div>
+
+      <article class="artist" id="artist-view" hidden>
+        <div class="artist__bar mono">
+          <a href="#artists" class="artist__back">&larr; All artists</a>
+          <span class="artist__index" id="artist-index"></span>
+          <span class="artist__nav"><a href="#artists" id="artist-prev">Prev</a><a href="#artists" id="artist-next">Next</a></span>
+        </div>
+        <header class="artist__head">
+          <h1 class="artist__name" id="artist-name"></h1>
+          <p class="artist__meta mono" id="artist-meta"></p>
+          <p class="artist__bio" id="artist-bio"></p>
+        </header>
+        <section class="artist__block" id="artist-video-block">
+          <p class="artist__label mono">Latest video</p>
+          <div class="artist__video" id="artist-video"></div>
+        </section>
+        <section class="artist__block" id="artist-photos-block">
+          <p class="artist__label mono">Photos</p>
+          <div class="artist__photos" id="artist-photos"></div>
+        </section>
+        <section class="artist__block" id="artist-links-block">
+          <p class="artist__label mono">Listen / Watch / Follow</p>
+          <ul class="contact__social artist__links mono" id="artist-links"></ul>
+        </section>
+      </article>
+    </div>
+  </section>
 
   <!-- Store: placeholder page, opened by #store (texts editable in Pages CMS) -->
   <section class="store" id="store" hidden aria-labelledby="store-label">
@@ -158,6 +199,6 @@
   </div>
 
   <!-- Content (projects, slideshow, About, contact) lives in content/*.json and is edited with Pages CMS -->
-  <script src="js/main.js?v=12"></script>
+  <script src="js/main.js?v=13"></script>
 </body>
 </html>

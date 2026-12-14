@@ -44,6 +44,12 @@
       "link": "https://youtube.com/"
     }
   },
+  "artists_page": {
+    "show_in_menu": true,
+    "menu_name": "Artists",
+    "title": "Artists",
+    "intro": "The artists we work with: our roster and the ones we're shooting with right now."
+  },
   "store": {
     "show_in_menu": true,
     "menu_name": "Store",

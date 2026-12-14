@@ -23,6 +23,10 @@ Owner account ...... GitHub "naopakirecords" (the company account)
 - The site is one page (Work, About, Contact) plus a project view that
   opens when you click a project, and a Store page (top menu "Store",
   address .../#store) that for now only shows "[RESTRICTED] WIP".
+- Artists page (top menu "Artists", address .../#artists): a grid of
+  all the artists. Clicking one opens their own portfolio page
+  (address .../#artists/<artist-name>) with their latest video, a few
+  photos and their social / streaming links.
 - It is hosted for free on GitHub Pages. Every change saved to the repo
   goes live by itself within 1-2 minutes.
 - All changes must be made from the company account (naopakirecords),
@@ -83,6 +87,37 @@ In the editor's left menu you'll find:
        .../naopakiwebsite/#work/<title-in-lowercase-with-dashes>
        (so changing a title changes its link).
 
+  A2) ARTISTS
+     One entry per artist, shown on the Artists page in this order
+     (drag to reorder).
+         Artist name ..... also makes the page address, e.g.
+                           #artists/artist-one (changing the name
+                           changes the address, so old shared links
+                           stop working)
+         Status .......... Roster / In progress / Worked with. Shown on
+                           the card; the Artists page gets filter
+                           buttons when more than one status is used.
+         One short line .. genre, city... (optional)
+         Short bio ....... optional, a few lines
+         Card photo ...... shown on the Artists page grid (portrait /
+                           tall photos work best). Empty = first photo.
+         Latest video .... paste the YouTube or Vimeo link, OR upload a
+                           small mp4. Empty = no video section.
+         Photos .......... a few photos, shown as a grid of equal tiles
+                           (cropped to 4:5) in this order.
+         Photo colours ... Original / B&W / Crushed B&W (card + photos)
+         Social & streaming links: one row each. Pick the platform
+                           (Instagram, TikTok, YouTube, Spotify, Apple
+                           Music, SoundCloud, X, Facebook, Website,
+                           Other), paste the full link, optionally a
+                           handle like @name. "Custom name" is only for
+                           Other.
+         Hide this artist  takes them off the site without deleting.
+     Artist photos are stored in assets/img/artists.
+     Placeholder artists: "Artist One/Two/Three" with photos named
+     assets/img/artists/placeholder-*.jpg. Replace or delete them once
+     real artists are in.
+
   B) HOMEPAGE, ABOUT & CONTACT
      Homepage slideshow (the images behind the big logo)
        - Slideshow images: Upload or Select. They play left to right,
@@ -126,6 +161,11 @@ In the editor's left menu you'll find:
        - Email: shown big and clickable.
        - Instagram / TikTok / YouTube: handle (e.g. @naopaki) + full
          profile link. Leave the link EMPTY to hide that row.
+     Artists page
+       - Show "Artists" in the top menu: on/off (off hides the menu
+         item and the page).
+       - Menu name, page title (default "Artists") and a short line
+         under the title. The artists themselves are under A2) above.
      Store page
        - Show "Store" in the top menu: on/off (off hides the menu item
          and the page).
@@ -170,6 +210,7 @@ In the editor's left menu you'll find:
      All uploaded files, by folder:
        Project photos ........ assets/img/work
        Homepage slideshow .... assets/img/hero
+       Artist photos ......... assets/img/artists
        Video files ........... assets/video
        Sound ................. assets/audio
      Use it to delete files that are no longer used.
@@ -260,6 +301,7 @@ install.
   content/site.json ..... slideshow, top bar, small texts, About,
                           contact, sound          (edited in Pages CMS)
   content/look.json ..... effects on/off          (edited in Pages CMS)
+  content/artists.json .. the artists             (edited in Pages CMS)
   .pages.yml ............ defines what the editor shows. Add a field here
                           AND handle it in js/main.js to make something
                           new editable.
@@ -358,6 +400,12 @@ I want to see the intro again
 8. CHANGE LOG (newest first). Add a line for every change.
 -------------------------------------------------------------------------
 
+2026-12-14  Artists tab added to the top menu: an Artists page (#artists)
+            with a grid of all artists (status filter), and one
+            portfolio page per artist (#artists/<name>) with latest
+            video, photos and social / streaming links. Fully editable
+            in Pages CMS (Artists + Homepage -> Artists page). Three
+            placeholder artists for now.
 2026-12-01  Site moved to its own domain: https://naopakirecords.com
             (Porkbun). DNS pointed to GitHub Pages, domain verified on
             GitHub, HTTPS certificate issued by GitHub. Share preview
