@@ -2,8 +2,8 @@
   {
     "name": "Valentino",
     "status": "roster",
-    "line": "Placeholder - R&B / Sofia",
-    "bio": "Placeholder bio. Two or three lines about the artist: sound, story, what's next.",
+    "line": "R&B / Sofia",
+    "bio": "R&B turned upside down!",
     "portrait": "/assets/img/artists/dsc08815-2.jpg",
     "latest_video": "https://youtu.be/blWQ8IohQMg?si=rWEkeRC_CIsr7FUr",
     "photos": [
@@ -26,6 +26,22 @@
       {
         "platform": "spotify",
         "url": "https://open.spotify.com/artist/2SLkNzPDIFQtkn2Db9XzNz?si=Yrxmswi2Ru28h7g0Zysxng"
+      }
+    ],
+    "hidden": false
+  },
+  {
+    "name": "BRIA",
+    "status": "roster",
+    "latest_video": "https://youtu.be/vhoseRbJ3go?si=BcAuRxosvzFIxDlZ",
+    "links": [
+      {
+        "platform": "youtube",
+        "url": "https://www.youtube.com/@briek4470"
+      },
+      {
+        "platform": "instagram",
+        "url": "https://www.instagram.com/lilmissbriyuh/"
       }
     ],
     "hidden": false
