@@ -1,84 +1,33 @@
 [
   {
-    "name": "Artist One",
+    "name": "Valentino",
     "status": "roster",
     "line": "Placeholder - R&B / Sofia",
     "bio": "Placeholder bio. Two or three lines about the artist: sound, story, what's next.",
-    "colours": "",
-    "portrait": "/assets/img/artists/placeholder-a1-1.jpg",
-    "latest_video": "",
-    "video_file": "/assets/video/placeholder-loop.mp4",
+    "portrait": "/assets/img/artists/dsc08815-2.jpg",
+    "latest_video": "https://youtu.be/blWQ8IohQMg?si=rWEkeRC_CIsr7FUr",
     "photos": [
-      "/assets/img/artists/placeholder-a1-3.jpg",
-      "/assets/img/artists/placeholder-a1-2.jpg",
-      "/assets/img/artists/placeholder-a2-1.jpg",
-      "/assets/img/artists/placeholder-a2-2.jpg"
+      "/assets/img/artists/dsc08795.jpg",
+      "/assets/img/artists/dsc08784.jpg",
+      "/assets/img/artists/dsc08781.jpg",
+      "/assets/img/artists/dsc08821.jpg"
     ],
+    "colours": "natural",
     "links": [
       {
         "platform": "instagram",
-        "handle": "@artistone",
-        "url": "https://instagram.com/"
+        "url": "https://www.instagram.com/valentinobabat?lqvp=MWUxYnVrZ3I1bXIzMg==",
+        "handle": "@artistone"
       },
       {
         "platform": "youtube",
-        "handle": "",
-        "url": "https://youtube.com/"
+        "url": "https://www.youtube.com/@valentinobabat"
       },
       {
         "platform": "spotify",
-        "handle": "",
-        "url": "https://open.spotify.com/"
+        "url": "https://open.spotify.com/artist/2SLkNzPDIFQtkn2Db9XzNz?si=Yrxmswi2Ru28h7g0Zysxng"
       }
-    ]
-  },
-  {
-    "name": "Artist Two",
-    "status": "in-progress",
-    "line": "Placeholder - Pop",
-    "bio": "",
-    "colours": "bw",
-    "portrait": "/assets/img/artists/placeholder-a4-1.jpg",
-    "latest_video": "",
-    "video_file": "/assets/video/placeholder-loop.mp4",
-    "photos": [
-      "/assets/img/artists/placeholder-a4-2.jpg",
-      "/assets/img/artists/placeholder-a4-4.jpg",
-      "/assets/img/artists/placeholder-a4-3.jpg"
     ],
-    "links": [
-      {
-        "platform": "instagram",
-        "handle": "@artisttwo",
-        "url": "https://instagram.com/"
-      },
-      {
-        "platform": "tiktok",
-        "handle": "@artisttwo",
-        "url": "https://tiktok.com/"
-      }
-    ]
-  },
-  {
-    "name": "Artist Three",
-    "status": "worked-with",
-    "line": "Placeholder - Trap",
-    "bio": "",
-    "colours": "crushed",
-    "portrait": "/assets/img/artists/placeholder-a7-1.jpg",
-    "latest_video": "",
-    "video_file": "",
-    "photos": [
-      "/assets/img/artists/placeholder-a7-3.jpg",
-      "/assets/img/artists/placeholder-a8-1.jpg",
-      "/assets/img/artists/placeholder-a7-2.jpg"
-    ],
-    "links": [
-      {
-        "platform": "youtube",
-        "handle": "",
-        "url": "https://youtube.com/"
-      }
-    ]
+    "hidden": false
   }
 ]
