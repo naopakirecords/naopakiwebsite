@@ -448,6 +448,10 @@ content:
       - name: scanlines
         label: Scan lines + VHS tracking band
         type: boolean
+      - name: clean_media
+        label: Keep effects off attached photos & videos
+        type: boolean
+        description: "On (recommended): on project pages and artist pages the grain and scan lines go behind the content instead of on top, so photos and videos look exactly as uploaded. The rest of the site keeps the effects. Off: the effects cover everything."
       - name: logo_glitch
         label: Logo glitch every few seconds
         type: boolean

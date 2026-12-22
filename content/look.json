@@ -9,5 +9,6 @@
   "cursor": "crosshair",
   "gothic_headings": true,
   "photo_tone": "natural",
-  "respect_reduced_motion": true
+  "respect_reduced_motion": true,
+  "clean_media": true
 }

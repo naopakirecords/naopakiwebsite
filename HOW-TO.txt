@@ -191,6 +191,12 @@ In the editor's left menu you'll find:
          for every project that doesn't set its own "Photo colours".
        - Film grain: Strong / Subtle / Off.
        - Scan lines + VHS tracking band: on/off.
+       - Keep effects off attached photos & videos (default ON): on
+         project pages and artist pages the grain and scan lines move
+         BEHIND the content instead of on top, so uploaded photos and
+         videos look exactly as they were made. The rest of the site
+         (homepage, lists, slideshow) keeps the effects on top.
+         Off: the effects cover everything, photos and videos included.
        - Logo glitch every few seconds: on/off (a split-second tear of
          the logo itself, no extra colours).
        - Glitchy hover on project titles: on/off.
@@ -400,6 +406,10 @@ I want to see the intro again
 8. CHANGE LOG (newest first). Add a line for every change.
 -------------------------------------------------------------------------
 
+2026-12-22  Grain + scan lines no longer sit on top of attached photos
+            and videos on project and artist pages (texture moved behind
+            the content). Switch: Look & effects -> "Keep effects off
+            attached photos & videos".
 2026-12-14  Artists tab added to the top menu: an Artists page (#artists)
             with a grid of all artists (status filter), and one
             portfolio page per artist (#artists/<name>) with latest

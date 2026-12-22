@@ -409,6 +409,12 @@
   window.addEventListener("hashchange", route);
   route();
 
+  /* ---------- clean media: lift grain + scan lines off attached photos/videos on project & artist pages ---------- */
+  const cleanSync = () => html.classList.toggle("clean-media",
+    look.clean_media !== false && /^#(work|artists)\/.+/.test(location.hash));
+  window.addEventListener("hashchange", cleanSync);
+  cleanSync();
+
   /* ---------- artists: #artists (list) and #artists/<name> (portfolio) ---------- */
   (function artistsSection() {
     const cfg = (site && site.artists_page) || {};
