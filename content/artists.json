@@ -4,7 +4,7 @@
     "status": "roster",
     "line": "Hip-Hop, Pop, Trap, and R&B | Sofia",
     "bio": "Valentino Babat is an independent Bulgarian recording artist who blends Hip-Hop, Pop, Trap, and R&B across both English and Bulgarian releases to craft a distinctive, genre-fluid sound. Driven by artistic experimentation and notable local collaborations, he represents a new wave of ambitious artistry designed to connect with listeners beyond borders.",
-    "portrait": "/assets/img/artists/dsc08815-2.jpg",
+    "portrait": "/assets/img/artists/whatsapp-image-2026-12-22-at-19-39-45.jpeg",
     "latest_video": "https://youtu.be/blWQ8IohQMg?si=rWEkeRC_CIsr7FUr",
     "photos": [
       "/assets/img/artists/dsc08795.jpg",
@@ -35,6 +35,7 @@
     "status": "roster",
     "line": "Hyperpop and R&B | Sofia",
     "bio": "Bria is an emerging recording artist blending futuristic Hyperpop textures, catchy Pop hooks, and melodic R&B into a distinctive, boundary-pushing sound. Driven by creative freedom and emotional songwriting, she balances digital-age aesthetics with vulnerability and confidence to carve out an original space in alternative pop.",
+    "portrait": "/assets/img/artists/whatsapp-image-2026-12-14-at-15-32-02.jpeg",
     "latest_video": "https://www.youtube.com/watch?v=vhoseRbJ3go",
     "photos": [
       "/assets/img/artists/whatsapp-image-2026-12-14-at-15-32-02.jpeg",
@@ -53,5 +54,23 @@
       }
     ],
     "hidden": false
+  },
+  {
+    "name": "RINA",
+    "status": "roster",
+    "line": "Pop, R&B and Trap | Sofia",
+    "bio": "Rina is a recording artist who blends Pop, R&B, and Trap into a sound defined by melodic hooks, atmospheric production, and expressive vocals. Moving between smooth melodies and bass-heavy rhythms, she creates emotionally intimate songs exploring vulnerability and confidence that are still made to be played loud.",
+    "latest_video": "https://www.youtube.com/watch?v=U8t8erD7n8I",
+    "links": [
+      {
+        "platform": "youtube",
+        "url": "https://www.youtube.com/channel/UCLRtz2CmvItnWfkU9OElC0g"
+      },
+      {
+        "platform": "instagram",
+        "url": "https://www.instagram.com/rinalicious.bby?lqvp=MWhxa3RmYTBvaDcxOA=="
+      }
+    ],
+    "hidden": true
   }
 ]
