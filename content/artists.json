@@ -60,7 +60,12 @@
     "status": "roster",
     "line": "Pop, R&B and Trap | Sofia",
     "bio": "Rina is a recording artist who blends Pop, R&B, and Trap into a sound defined by melodic hooks, atmospheric production, and expressive vocals. Moving between smooth melodies and bass-heavy rhythms, she creates emotionally intimate songs exploring vulnerability and confidence that are still made to be played loud.",
+    "portrait": "/assets/img/artists/whatsapp-image-2026-12-23-at-13-01-49.jpeg",
     "latest_video": "https://www.youtube.com/watch?v=U8t8erD7n8I",
+    "photos": [
+      "/assets/img/artists/whatsapp-image-2026-12-23-at-13-01-49-1.jpeg"
+    ],
+    "colours": "natural",
     "links": [
       {
         "platform": "youtube",
@@ -71,6 +76,6 @@
         "url": "https://www.instagram.com/rinalicious.bby?lqvp=MWhxa3RmYTBvaDcxOA=="
       }
     ],
-    "hidden": true
+    "hidden": false
   }
 ]
