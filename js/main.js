@@ -48,7 +48,7 @@
     let seen = false;
     try { seen = localStorage.getItem("naopaki-intro") === "seen"; } catch (e) { /* storage blocked */ }
     const show = look.intro === "every-visit" || (look.intro === "first-visit" && !seen);
-    if (!show || reduceMotion || /^#(work\/|artists|store)/.test(location.hash)) return;
+    if (!show || reduceMotion || /^#(work\/|artists|store|sound)/.test(location.hash)) return;
     try { localStorage.setItem("naopaki-intro", "seen"); } catch (e) { /* ignore */ }
     el.hidden = false;
     setTimeout(() => el.classList.add("is-out"), 1700);
@@ -415,6 +415,81 @@
   window.addEventListener("hashchange", cleanSync);
   cleanSync();
 
+  /* ---------- phone menu: "Menu [+]" opens the top menu as a list ---------- */
+  (function phoneMenu() {
+    const bar = $(".bar"), btn = $("#menu-toggle");
+    const set = open => {
+      bar.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.querySelector("span").textContent = open ? "[-]" : "[+]";
+    };
+    btn.addEventListener("click", () => set(!bar.classList.contains("is-open")));
+    $$("#main-nav a").forEach(a => a.addEventListener("click", () => set(false)));
+    window.addEventListener("hashchange", () => set(false));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+  })();
+
+  /* ---------- sound: price list at #sound (content/sound.json, "Sound / prices" in Pages CMS) ---------- */
+  await (async function soundSection() {
+    const d = (await getJSON("content/sound.json")) || {};
+    const page = $("#sound-page"), link = $("#nav-sound");
+    if (d.show_in_menu === false) { link.remove(); return; }
+    const clean = v => String(v == null ? "" : v).trim();
+    if (clean(d.menu_name)) link.textContent = clean(d.menu_name);
+    const title = clean(d.title) || "Sound";
+    $("#sound-title").textContent = title;
+    $("#sound-intro").textContent = clean(d.intro);
+    const services = (Array.isArray(d.services) ? d.services : []).filter(s => s && clean(s.title) && s.hidden !== true);
+    $("#sound-count").textContent = "[" + pad(services.length) + "]";
+    let html = "", section = null;
+    services.forEach((s, i) => {
+      const sec = clean(s.section);
+      if (sec && sec !== section) html += `<p class="sound__section mono">${esc(sec)}</p>`;
+      section = sec || section;
+      const includes = clean(s.includes).split(/\n+/).map(clean).filter(Boolean);
+      const rates = (Array.isArray(s.prices) ? s.prices : []).filter(p => p && (clean(p.price) || clean(p.label)));
+      const single = rates.length === 1 && !clean(rates[0].label);
+      html += `<article class="sound__item">
+        <span class="sound__num">${pad(i + 1)}</span>
+        <div>
+          <h3 class="sound__name">${esc(s.title)}</h3>
+          ${clean(s.note) ? `<p class="sound__note">${esc(s.note)}</p>` : ""}
+          ${includes.length ? `<ul class="sound__includes">${includes.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+        </div>
+        <div class="sound__price">${single ? esc(rates[0].price) : ""}</div>
+        ${!single && rates.length ? `<ul class="sound__rates">${rates.map(r => `<li><span>${esc(r.label)}</span><b>${esc(r.price)}</b></li>`).join("")}</ul>` : ""}
+      </article>`;
+    });
+    $("#sound-list").innerHTML = html || `<p class="artists__empty mono">Coming soon.</p>`;
+    $("#sound-terms").innerHTML = (Array.isArray(d.terms) ? d.terms : []).map(t => clean(typeof t === "object" && t ? t.text : t)).filter(Boolean)
+      .map(t => `<li>${esc(t)}</li>`).join("");
+    const cta = $("#sound-cta");
+    const email = clean(site && site.contact && site.contact.email);
+    if (clean(d.cta_text) === "" && d.cta_text !== undefined) $("#sound-cta-wrap").hidden = true;
+    cta.textContent = clean(d.cta_text) || "Book a session";
+    cta.href = clean(d.cta_link) || (email ? "mailto:" + email + "?subject=" + encodeURIComponent(title + " enquiry") : "#contact");
+    $("#sound-cta-note").textContent = clean(d.cta_note);
+
+    const scrollEl = $("#sound-scroll");
+    function soundRoute() {
+      const on = location.hash === "#sound";
+      const was = !page.hidden;
+      page.hidden = !on;
+      link.classList.toggle("is-active", on);
+      if (on) {
+        document.body.classList.add("is-locked");
+        document.title = title + " | NAOPAKI";
+        if (!was) scrollEl.scrollTop = 0;
+      } else if (was && !/^#(work\/|artists|store)/.test(location.hash)) {
+        document.body.classList.toggle("is-locked", !view.hidden);
+        document.title = "NAOPAKI — Visual Works";
+      }
+    }
+    window.addEventListener("hashchange", soundRoute);
+    soundRoute();
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !page.hidden) location.hash = "top"; });
+  })();
+
   /* ---------- artists: #artists (list) and #artists/<name> (portfolio) ---------- */
   (function artistsSection() {
     const cfg = (site && site.artists_page) || {};
@@ -516,11 +591,11 @@
       const wasArtist = !!shown;
       page.hidden = !on;
       link.classList.toggle("is-active", on);
-      document.body.classList.toggle("is-locked", on || !view.hidden);
+      document.body.classList.toggle("is-locked", on || !view.hidden || h === "#sound");
       if (!on) {
         if (wasArtist) $("#artist-video").innerHTML = "";
         shown = "";
-        if (!/^#(work\/|store)/.test(h)) document.title = "NAOPAKI — Visual Works";
+        if (!/^#(work\/|store|sound)/.test(h)) document.title = "NAOPAKI — Visual Works";
         return;
       }
       const i = m ? artists.findIndex(a => a.slug === decodeURIComponent(m[1])) : -1;

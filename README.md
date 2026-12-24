@@ -9,6 +9,7 @@ content/projects.json ← projects (edited with Pages CMS)
 content/site.json     ← slideshow, top bar, small texts, About, email, socials, sound (Pages CMS)
 content/look.json     ← visual effects on/off (Pages CMS → Look & effects)
 content/artists.json  ← artists + their portfolio pages (Pages CMS → Artists)
+content/sound.json    ← Sound page: prices, terms, button (Pages CMS → Sound (prices))
 .pages.yml            the editor's setup (Pages CMS)
 js/main.js            behaviour (list/grid, filter, project view)
 assets/brand/         logo, seal, favicon, Pirata One font + licence

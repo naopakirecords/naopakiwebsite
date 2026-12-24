@@ -461,7 +461,28 @@ section { padding: 0 var(--pad); }
 .store__sub { margin: 22px 0 0; color: var(--dim); letter-spacing: .4em; font-size: 12px; }
 @keyframes store-flicker { 0%, 91%, 100% { opacity: 1; } 92% { opacity: .15; } 93% { opacity: 1; } 95% { opacity: .4; } 96% { opacity: 1; } }
 .bar__nav a.is-active::before, .bar__nav a.is-active::after { opacity: 1; }
-@media (max-width: 420px) { .bar__nav { gap: 12px; } }
+/* top bar: the middle text steps aside when the menu needs the room */
+@media (max-width: 1320px) { .bar__mid { display: none; } }
+/* phones: menu collapses behind a "Menu" button and opens as a full-width list */
+.bar__nav, .bar__menu { grid-column: -2 / -1; grid-row: 1; }
+.bar__menu { display: none; color: var(--bone); font: inherit; letter-spacing: .1em; text-transform: uppercase; justify-self: end; }
+.bar__menu span { margin-left: 4px; color: var(--dim); }
+@media (max-width: 700px) {
+  .bar__menu { display: block; }
+  .bar__nav {
+    display: none; position: absolute; left: 0; right: 0; top: 100%;
+    grid-column: auto; grid-row: auto; justify-self: stretch; width: auto;   /* full bar width, not just the menu column */
+    flex-direction: column; gap: 0; padding: 6px var(--pad) 18px;
+    background: var(--night); border-bottom: 1px solid var(--bone);
+    font-size: 15px; letter-spacing: .12em;
+  }
+  .bar.is-open .bar__nav { display: flex; }
+  .bar__nav a, .bar__nav .bar__sound { padding: 14px 0; border-bottom: 1px solid var(--line); text-align: left; }
+  .bar__nav a::before, .bar__nav a::after { display: none; }
+  .bar__nav a.is-active { color: var(--bone); }
+  .bar__nav a.is-active::before { display: inline; content: "["; opacity: 1; }
+  .bar__nav a.is-active::after { display: inline; content: "]"; opacity: 1; }
+}
 
 /* ---------- artists: list page + one page per artist ---------- */
 .artists {
@@ -540,7 +561,54 @@ section { padding: 0 var(--pad); }
   .artists__info { padding: 10px 10px 12px; }
   .artists__name { font-size: 24px; }
   .artists__status { grid-column: 1 / -1; text-align: left; order: 3; font-size: 10px; }
-  .bar__nav { gap: 10px; font-size: 10px; letter-spacing: .04em; }
+}
+
+/* ---------- sound: price list (#sound) ---------- */
+.sound__list { padding-top: clamp(10px, 2vw, 24px); }
+.sound__section {
+  margin: clamp(34px, 5vw, 64px) 0 0; padding-bottom: 12px;
+  border-bottom: 1px solid var(--bone); color: var(--dim);
+}
+.sound__item {
+  display: grid; grid-template-columns: 64px 1fr auto; gap: 6px clamp(16px, 3vw, 48px);
+  padding: clamp(22px, 3vw, 34px) 0; border-bottom: 1px solid var(--line);
+}
+.sound__num { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--dim); padding-top: .55em; }
+.sound__name {
+  margin: 0; font-weight: 700; text-transform: uppercase; letter-spacing: -.02em;
+  font-size: clamp(22px, 2.6vw, 40px); line-height: 1;
+}
+.fx-gothic-heads .sound__name { font-family: var(--black-letter); font-weight: 400; letter-spacing: 0; font-size: clamp(28px, 3.2vw, 50px); line-height: .95; }
+.sound__note { margin: 10px 0 0; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--bone); }
+.sound__note::before { content: "["; color: var(--dim); } .sound__note::after { content: "]"; color: var(--dim); }
+.sound__includes { list-style: none; margin: 16px 0 0; padding: 0; font-family: var(--mono); font-size: 13px; line-height: 1.7; color: var(--dim); }
+.sound__includes li::before { content: "+ "; color: var(--bone); }
+.sound__price {
+  font-weight: 700; font-size: clamp(28px, 3.4vw, 54px); line-height: 1; letter-spacing: -.03em;
+  text-align: right; white-space: nowrap; color: var(--bone);
+}
+.sound__rates { grid-column: 2 / -1; list-style: none; margin: 14px 0 0; padding: 0; }
+.sound__rates li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 20px;
+  padding: 10px 0; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 13px; letter-spacing: .04em; text-transform: uppercase;
+}
+.sound__rates li b { font-family: var(--sans); font-size: clamp(20px, 2vw, 30px); letter-spacing: -.02em; color: var(--bone); white-space: nowrap; }
+.sound__terms {
+  list-style: none; margin: clamp(36px, 5vw, 60px) 0 0; padding: 20px 22px;
+  border: 1px solid var(--bone); display: grid; gap: 10px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
+}
+.sound__terms:empty { display: none; }
+.sound__terms li::before { content: "† "; color: var(--dim); }
+.sound__cta { padding-top: clamp(40px, 6vw, 80px); }
+.sound__cta-link {
+  display: inline-block; font-weight: 700; text-transform: uppercase; letter-spacing: -.04em;
+  font-size: clamp(32px, 6vw, 96px); line-height: .9; border-bottom: 2px solid var(--bone); padding-bottom: 6px;
+}
+.sound__cta-link:hover { background: var(--bone); color: var(--night); }
+@media (max-width: 640px) {
+  .sound__item { grid-template-columns: 34px 1fr; }
+  .sound__price { grid-column: 2; text-align: left; margin-top: 12px; }
+  .sound__rates { grid-column: 1 / -1; }
 }
 
 /* ---------- clean media: on project and artist pages the grain + scan lines

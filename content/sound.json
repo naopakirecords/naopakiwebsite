@@ -1,0 +1,91 @@
+{
+  "show_in_menu": true,
+  "menu_name": "Sound",
+  "title": "Sound",
+  "intro": "Music production, recording and composition. Prices per project.",
+  "services": [
+    {
+      "section": "Song production",
+      "title": "Full song production",
+      "note": "Full master rights",
+      "prices": [
+        {
+          "label": "",
+          "price": "€800"
+        }
+      ],
+      "includes": "Composition\nVocal recording, with direction on melody lines and vocal processing\nLyric help, English and Bulgarian\n2 revisions"
+    },
+    {
+      "section": "Song production",
+      "title": "Full song production",
+      "note": "80% master rights",
+      "prices": [
+        {
+          "label": "",
+          "price": "€600"
+        }
+      ],
+      "includes": "Composition\nVocal recording, with direction on melody lines\nLyric help, English and Bulgarian\n1 revision"
+    },
+    {
+      "section": "Recording",
+      "title": "Cover recording",
+      "note": "",
+      "prices": [
+        {
+          "label": "",
+          "price": "€500"
+        }
+      ],
+      "includes": "Arrangement of a song of the artist's choice\nVocal recording, processing included"
+    },
+    {
+      "section": "Recording",
+      "title": "Instrument recording",
+      "note": "For a song or a classical piece",
+      "prices": [
+        {
+          "label": "One session (5 hours)",
+          "price": "€450"
+        },
+        {
+          "label": "Each additional session",
+          "price": "€200"
+        }
+      ],
+      "includes": "Piano or keys\nBass guitar\nElectric or acoustic guitar"
+    },
+    {
+      "section": "Composition",
+      "title": "Composition for ballet & dance",
+      "note": "",
+      "prices": [
+        {
+          "label": "Up to 2 min",
+          "price": "€200"
+        },
+        {
+          "label": "Up to 5 min",
+          "price": "€600"
+        },
+        {
+          "label": "Over 10 min",
+          "price": "On request"
+        }
+      ],
+      "includes": ""
+    }
+  ],
+  "terms": [
+    {
+      "text": "Deposit: 50% before the project starts, 50% on completion"
+    },
+    {
+      "text": "Discount when recording three or more songs"
+    }
+  ],
+  "cta_note": "Ready to record?",
+  "cta_text": "Book a session",
+  "cta_link": ""
+}

@@ -15,7 +15,7 @@
   <link rel="canonical" href="https://naopakirecords.com/">
   <link rel="icon" type="image/png" href="assets/brand/favicon.png?v=1.1">
   <link rel="preload" href="assets/brand/PirataOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -28,9 +28,11 @@
       <img src="assets/brand/seal.svg?v=1.1" alt="" width="40" height="40">
     </a>
     <span class="bar__mid mono" id="txt-bar">VISUAL WORKS / EST. 2026</span>
-    <nav class="bar__nav mono" aria-label="Main">
+    <button class="bar__menu mono" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu <span>[+]</span></button>
+    <nav class="bar__nav mono" id="main-nav" aria-label="Main">
       <a href="#work">Work</a>
       <a href="#artists" id="nav-artists">Artists</a>
+      <a href="#sound" id="nav-sound">Sound</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
       <a href="#store" id="nav-store">Store</a>
@@ -75,6 +77,22 @@
           <ul class="contact__social artist__links mono" id="artist-links"></ul>
         </section>
       </article>
+    </div>
+  </section>
+
+  <!-- Sound: price list (#sound). Content comes from content/sound.json (Pages CMS -> Sound / prices). -->
+  <section class="artists sound" id="sound-page" hidden aria-label="Sound">
+    <div class="artists__scroll" id="sound-scroll">
+      <header class="artists__head">
+        <h2 class="sec-head__title"><span class="sec-head__word" id="sound-title">Sound</span> <sup class="mono" id="sound-count"></sup></h2>
+        <p class="artists__intro mono" id="sound-intro"></p>
+      </header>
+      <div class="sound__list" id="sound-list"></div>
+      <ul class="sound__terms mono" id="sound-terms"></ul>
+      <div class="sound__cta" id="sound-cta-wrap">
+        <p class="artist__label mono" id="sound-cta-note"></p>
+        <a class="sound__cta-link" id="sound-cta" href="#contact"></a>
+      </div>
     </div>
   </section>
 
@@ -199,6 +217,6 @@
   </div>
 
   <!-- Content (projects, slideshow, About, contact) lives in content/*.json and is edited with Pages CMS -->
-  <script src="js/main.js?v=14"></script>
+  <script src="js/main.js?v=16"></script>
 </body>
 </html>

@@ -203,6 +203,84 @@ content:
         label: Hide this artist from the site
         type: boolean
 
+  - name: sound
+    label: Sound (prices)
+    type: file
+    path: content/sound.json
+    format: json
+    fields:
+      - name: show_in_menu
+        label: Show "Sound" in the top menu
+        type: boolean
+      - name: menu_name
+        label: Menu name
+        type: string
+      - name: title
+        label: Page title
+        type: string
+      - name: intro
+        label: Short line under the title
+        type: text
+      - name: services
+        label: Services & prices
+        description: One entry per service, shown in this order (drag to reorder). Add new ones with the add button.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title} {note}"
+        fields:
+          - name: section
+            label: Group heading
+            type: string
+            description: "e.g. Song production / Recording / Composition. Services with the same heading next to each other are grouped under it. Leave empty for no heading."
+          - name: title
+            label: Service name
+            type: string
+            required: true
+          - name: note
+            label: Small note under the name (optional)
+            type: string
+            description: "e.g. Full master rights. Shown in [brackets]."
+          - name: prices
+            label: Price(s)
+            type: object
+            description: "One price: leave the label empty and it shows big on the right. Several prices (e.g. per session or per length): give each a label and they show as rows."
+            list: true
+            fields:
+              - name: label
+                label: Label (empty for a single price)
+                type: string
+              - name: price
+                label: Price
+                type: string
+                description: "Type it as it should appear, e.g. €800 or On request."
+          - name: includes
+            label: What's included (one per line)
+            type: text
+          - name: hidden
+            label: Hide this service from the site
+            type: boolean
+      - name: terms
+        label: Terms (shown in a box under the prices)
+        type: object
+        list: true
+        fields:
+          - name: text
+            label: Term
+            type: string
+      - name: cta_note
+        label: Small line above the button
+        type: string
+      - name: cta_text
+        label: Button text
+        type: string
+        description: Empty hides the button and the line above it.
+      - name: cta_link
+        label: Button link (optional)
+        type: string
+        description: Empty = opens an email to the contact address (Homepage, About & Contact -> Contact).
+
   - name: site
     label: Homepage, About & Contact
     type: file
