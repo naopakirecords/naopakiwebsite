@@ -243,11 +243,11 @@ content:
             type: boolean
       - name: texts
         label: Small texts (labels, marquee, footer)
-        description: "These symbols show dimmed automatically: / † ✝ ✕ ⛧ ·  Leave a box empty to keep the built-in text."
+        description: "The slogan plus all the small labels on the homepage, top bar and footer. These symbols show dimmed automatically: / † ✝ ✕ ⛧ ·"
         type: object
         fields:
           - name: top_bar_middle
-            label: Top bar, middle (hidden on phones)
+            label: "Top bar, middle text (VISUAL WORKS / EST. 2026, hidden on phones)"
             type: string
           - name: slogan
             label: Slogan under the logo
@@ -283,21 +283,21 @@ content:
                 - { name: sans, label: Bold sans (Helvetica) }
                 - { name: mono, label: Small mono (like the labels) }
           - name: hero_tagline
-            label: Small line under the slogan
+            label: "Line under the slogan (PHOTO / VIDEO / SOUND [SOON])"
             type: string
           - name: hero_corner_left
-            label: Bottom-left corner of the homepage
+            label: "Homepage bottom-left corner (INDEX 008)"
             type: string
             description: "{count} is replaced by the number of projects, e.g. † 008"
           - name: hero_corner_right
-            label: Bottom-right corner (scrolls down to Work)
+            label: "Homepage bottom-right corner (SCROLL, jumps to Work)"
             type: string
           - name: marquee
-            label: Scrolling strip text
+            label: "Scrolling strip under the homepage (marquee)"
             type: string
             description: Repeats endlessly. End it with a separator, e.g. "NO RULES † NO SHINE †"
           - name: footer_line
-            label: Footer line
+            label: "Footer line (ALL WORK TURNED INSIDE OUT)"
             type: string
       - name: about
         label: About

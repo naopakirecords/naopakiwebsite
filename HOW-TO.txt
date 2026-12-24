@@ -146,7 +146,8 @@ In the editor's left menu you'll find:
        - The symbols / † ✝ ✕ ⛧ · are shown dimmed automatically.
        - In the bottom-left corner, {count} becomes the number of
          projects (e.g. "† {count}" shows "† 008").
-       - Leave a box empty to keep the built-in text.
+       - Each box shows the text currently on the site; edit it there.
+         Leave a box empty to fall back to the built-in text.
      About
        - Statement: the big paragraph. Put a word between *stars* to
          make it italic, e.g. *inside out*.
@@ -406,6 +407,10 @@ I want to see the intro again
 8. CHANGE LOG (newest first). Add a line for every change.
 -------------------------------------------------------------------------
 
+2026-12-24  Small texts in Pages CMS now show the current wording in
+            their boxes (instead of empty boxes) and have clearer
+            labels, e.g. "Line under the slogan (PHOTO / VIDEO / SOUND
+            [SOON])". Nothing on the site changed.
 2026-12-22  Grain + scan lines no longer sit on top of attached photos
             and videos on project and artist pages (texture moved behind
             the content). Switch: Look & effects -> "Keep effects off

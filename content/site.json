@@ -21,7 +21,13 @@
     "slogan_size": 55,
     "slogan_space_above": 14,
     "slogan_space_below": 18,
-    "slogan_font": "mono"
+    "slogan_font": "mono",
+    "top_bar_middle": "VISUAL WORKS / EST. 2026",
+    "hero_tagline": "PHOTO / VIDEO / SOUND [SOON]",
+    "hero_corner_left": "INDEX {count}",
+    "hero_corner_right": "SCROLL ↓",
+    "marquee": "NAOPAKI ✕ INSIDE OUT ✕ NO RULES ✕ NO SHINE ✕",
+    "footer_line": "ALL WORK TURNED INSIDE OUT"
   },
   "about": {
     "statement": "Naopaki means *inside out*. Backwards. The wrong way round. We are a three-person crew making photographs and moving images that keep the *seams showing* — raw light, real places, no polish for the sake of polish.",
