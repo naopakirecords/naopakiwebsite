@@ -17,13 +17,13 @@
     "blur": true
   },
   "texts": {
+    "top_bar_middle": "VISUAL WORKS / EST. 2026",
     "slogan": "If you turn the world upside down or inside out, you'll find us.",
     "slogan_size": 55,
     "slogan_space_above": 14,
     "slogan_space_below": 18,
     "slogan_font": "mono",
-    "top_bar_middle": "VISUAL WORKS / EST. 2026",
-    "hero_tagline": "PHOTO / VIDEO / SOUND [SOON]",
+    "hero_tagline": "PHOTO / VIDEO / SOUND",
     "hero_corner_left": "INDEX {count}",
     "hero_corner_right": "SCROLL ↓",
     "marquee": "NAOPAKI ✕ INSIDE OUT ✕ NO RULES ✕ NO SHINE ✕",
