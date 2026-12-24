@@ -415,6 +415,54 @@
   window.addEventListener("hashchange", cleanSync);
   cleanSync();
 
+  /* ---------- email chooser: every mailto: link asks where to write from
+     (Gmail / Outlook / Yahoo in a new tab, the device's mail app, or copy the address) ---------- */
+  (function emailChooser() {
+    const box = $("#mailpick");
+    const isPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+    const cfg = (site && site.contact) || {};
+    if (String(cfg.chooser_title || "").trim()) $("#mailpick-title").textContent = String(cfg.chooser_title).trim();
+    $("#mp-default-label").textContent = isPhone ? "Choose a mail app on this phone" : "Mail app on this computer";
+    let lastFocus = null;
+    const open = (to, subject, body) => {
+      const q = (k, v) => v ? "&" + k + "=" + encodeURIComponent(v) : "";
+      $("#mailpick-addr").textContent = to;
+      $("#mp-gmail").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + q("su", subject) + q("body", body);
+      $("#mp-outlook").href = "https://outlook.live.com/mail/0/deeplink/compose?to=" + encodeURIComponent(to) + q("subject", subject) + q("body", body);
+      $("#mp-yahoo").href = "https://compose.mail.yahoo.com/?to=" + encodeURIComponent(to) + q("subject", subject) + q("body", body);
+      $("#mp-default").href = "mailto:" + to + (subject || body ? "?" + (q("subject", subject) + q("body", body)).slice(1) : "");
+      $("#mp-copy-state").textContent = "\u29C9";
+      box.dataset.addr = to;
+      lastFocus = document.activeElement;
+      box.hidden = false;
+      $("#mp-gmail").focus();
+    };
+    const close = () => { box.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); };
+    document.addEventListener("click", e => {
+      const a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+      if (!a || a.id === "mp-default") return;
+      e.preventDefault();
+      const raw = a.getAttribute("href").slice(7);
+      const [addr, qs] = raw.split("?");
+      const p = new URLSearchParams(qs || "");
+      open(decodeURIComponent(addr), p.get("subject") || "", p.get("body") || "");
+    });
+    box.addEventListener("click", e => {
+      if (e.target === box || e.target.closest("[data-mp-close]")) close();
+      else if (e.target.closest("#mailpick a")) setTimeout(close, 50);
+    });
+    $("#mp-copy").addEventListener("click", async () => {
+      const t = box.dataset.addr || "";
+      try { await navigator.clipboard.writeText(t); }
+      catch (err) {
+        const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta);
+        ta.select(); try { document.execCommand("copy"); } catch (e2) { /* ignore */ } ta.remove();
+      }
+      $("#mp-copy-state").textContent = "Copied";
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) { e.stopImmediatePropagation(); close(); } }, true);
+  })();
+
   /* ---------- phone menu: "Menu [+]" opens the top menu as a list ---------- */
   (function phoneMenu() {
     const bar = $(".bar"), btn = $("#menu-toggle");

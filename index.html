@@ -15,7 +15,7 @@
   <link rel="canonical" href="https://naopakirecords.com/">
   <link rel="icon" type="image/png" href="assets/brand/favicon.png?v=1.1">
   <link rel="preload" href="assets/brand/PirataOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=17">
+  <link rel="stylesheet" href="css/style.css?v=18">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -95,6 +95,24 @@
       </div>
     </div>
   </section>
+
+  <!-- Email chooser: every email link on the site opens this instead of the computer's default mail app -->
+  <div class="mailpick" id="mailpick" hidden role="dialog" aria-modal="true" aria-labelledby="mailpick-title">
+    <div class="mailpick__box">
+      <div class="mailpick__head mono">
+        <span id="mailpick-title">Write to us with</span>
+        <button type="button" class="mailpick__close" data-mp-close aria-label="Close">[ Close ]</button>
+      </div>
+      <p class="mailpick__addr" id="mailpick-addr"></p>
+      <nav class="mailpick__list mono" aria-label="Email options">
+        <a id="mp-gmail" target="_blank" rel="noopener">Gmail <span>&nearr;</span></a>
+        <a id="mp-outlook" target="_blank" rel="noopener">Outlook <span>&nearr;</span></a>
+        <a id="mp-yahoo" target="_blank" rel="noopener">Yahoo Mail <span>&nearr;</span></a>
+        <a id="mp-default"><span id="mp-default-label">Mail app on this device</span> <span>&rarr;</span></a>
+        <button type="button" id="mp-copy">Copy email address <span id="mp-copy-state">&#10697;</span></button>
+      </nav>
+    </div>
+  </div>
 
   <!-- Store: placeholder page, opened by #store (texts editable in Pages CMS) -->
   <section class="store" id="store" hidden aria-labelledby="store-label">
@@ -217,6 +235,6 @@
   </div>
 
   <!-- Content (projects, slideshow, About, contact) lives in content/*.json and is edited with Pages CMS -->
-  <script src="js/main.js?v=16"></script>
+  <script src="js/main.js?v=17"></script>
 </body>
 </html>

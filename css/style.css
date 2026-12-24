@@ -611,6 +611,32 @@ section { padding: 0 var(--pad); }
   .sound__rates { grid-column: 1 / -1; }
 }
 
+/* ---------- email chooser (opens for every email link) ---------- */
+.mailpick {
+  position: fixed; inset: 0; z-index: 150; display: grid; place-items: center;
+  padding: var(--pad); background: rgba(0, 0, 0, .72);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.mailpick__box { width: min(520px, 100%); background: var(--night); border: 1px solid var(--bone); }
+.mailpick__head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 18px; border-bottom: 1px solid var(--line); color: var(--dim);
+}
+.mailpick__close { color: var(--bone); font: inherit; letter-spacing: inherit; text-transform: inherit; }
+.mailpick__addr {
+  margin: 0; padding: 22px 18px 18px; font-weight: 700; text-transform: uppercase;
+  font-size: clamp(18px, 4vw, 30px); letter-spacing: -.02em; overflow-wrap: anywhere;
+}
+.mailpick__list { display: flex; flex-direction: column; }
+.mailpick__list a, .mailpick__list button {
+  display: flex; justify-content: space-between; align-items: center; width: 100%;
+  padding: 16px 18px; border-top: 1px solid var(--line); color: var(--bone);
+  font: inherit; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; text-align: left;
+}
+.mailpick__list a:hover, .mailpick__list button:hover, .mailpick__list a:focus-visible, .mailpick__list button:focus-visible {
+  background: var(--bone); color: var(--night);
+}
+
 /* ---------- clean media: on project and artist pages the grain + scan lines
    no longer sit on top of everything; the texture moves BEHIND the content,
    so attached photos and videos show exactly as uploaded.

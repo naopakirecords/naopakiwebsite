@@ -412,6 +412,11 @@ content:
           - name: email
             label: Email
             type: string
+            description: Every email button on the site (Contact, Book a session...) uses this address.
+          - name: chooser_title
+            label: Title of the "how do you want to email us" box
+            type: string
+            description: "Shown when someone clicks an email button; they then pick Gmail, Outlook, Yahoo, their device's mail app, or copy the address. Default: Write to us with"
           - name: instagram
             label: Instagram
             type: object

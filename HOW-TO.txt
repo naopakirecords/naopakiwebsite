@@ -191,7 +191,14 @@ In the editor's left menu you'll find:
          Never use the brand name here: the NAOPAKI wordmark is only
          ever the logo SVG, so the site ignores it if typed.
      Contact
-       - Email: shown big and clickable.
+       - Email: shown big and clickable. Every email button on the site
+         (Contact, Book a session...) uses this address.
+       - Email buttons never open the computer's default mail program
+         directly. They open a small box where the visitor picks:
+         Gmail / Outlook / Yahoo Mail (opens in a new tab, ready to
+         write), the mail app on their phone or computer, or "Copy
+         email address". The box title is editable ("Title of the how
+         do you want to email us box", default "Write to us with").
        - Instagram / TikTok / YouTube: handle (e.g. @naopaki) + full
          profile link. Leave the link EMPTY to hide that row.
      Artists page
@@ -441,6 +448,10 @@ I want to see the intro again
 8. CHANGE LOG (newest first). Add a line for every change.
 -------------------------------------------------------------------------
 
+2026-12-24  Email chooser: every email link/button now asks where to
+            write from (Gmail, Outlook, Yahoo in a new tab, the device's
+            mail app, or copy the address) instead of opening the
+            computer's default mail program (e.g. Outlook).
 2026-12-24  Sound tab added to the top menu: price list page (#sound)
             translated from the Bulgarian pricelist (song production
             EUR800 / EUR600, cover recording, instrument sessions,
